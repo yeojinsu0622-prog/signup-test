@@ -17,6 +17,27 @@
 | `js/config.js` | Supabase 주소와 공개용(anon) 키 |
 | `js/signup.js` | 입력 검사와 가입 요청 |
 
+## 커뮤니티 게시판 (로그인 후 사용)
+
+| 파일 | 설명 |
+|---|---|
+| `login.html`, `js/login.js` | 로그인 |
+| `board.html`, `js/board.js` | 글 목록, 글쓰기 |
+| `post.html`, `js/post.js` | 글 보기, 내 글 삭제 |
+| `js/auth.js` | 로그인 상태 관리와 데이터 요청 (공통) |
+| `css/board.css` | 게시판 스타일 |
+| `supabase_setup.sql` | 게시글 표와 보안 규칙(RLS) 만들기 |
+
+### 처음 한 번 설정
+
+1. Supabase 대시보드 > SQL Editor 에 `supabase_setup.sql` 전체를 붙여넣고 Run 을 누릅니다.
+2. Authentication > Sign In / Providers > Email 에서 `Confirm email` 을 끕니다. (테스트용)
+
+### 보안 규칙
+
+- 글 읽기와 쓰기는 로그인한 사용자만 가능합니다.
+- 삭제는 내가 쓴 글만 가능합니다.
+
 ## 주의
 
 - `js/config.js`에는 **공개용(anon) 키만** 넣습니다. `service_role` 키는 절대 넣지 않습니다.

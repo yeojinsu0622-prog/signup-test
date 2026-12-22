@@ -1,0 +1,125 @@
+/* 게시판 전용 스타일 (css/style.css 와 함께 사용) */
+
+/* 넓은 본문 영역 */
+.container.wide {
+  max-width: 720px;
+}
+
+/* 상단 사용자 메뉴 */
+.site-header {
+  position: relative;
+}
+
+.user-bar {
+  margin-top: 8px;
+  font-size: 0.9375rem;
+}
+
+.user-bar span {
+  margin-right: 8px;
+}
+
+.small-button {
+  width: auto;
+  padding: 4px 12px;
+  font-size: 0.875rem;
+  background-color: #ffffff;
+  color: #1d4ed8;
+}
+
+.small-button:hover {
+  background-color: #dbeafe;
+}
+
+/* 글쓰기 입력 칸 */
+.field textarea {
+  width: 100%;
+  padding: 10px;
+  font-family: inherit;
+  font-size: 1rem;
+  border: 1px solid #8a94a0;
+  border-radius: 4px;
+  resize: vertical;
+}
+
+.field textarea:focus {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+.field textarea[aria-invalid="true"] {
+  border-color: #b91c1c;
+}
+
+/* 글 목록 */
+.post-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.post-list li {
+  padding: 12px 4px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.post-list a {
+  display: block;
+  font-weight: bold;
+  color: #1d4ed8;
+}
+
+.meta {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.875rem;
+  color: #555555;
+}
+
+/* 글 보기 */
+.post-content {
+  margin: 16px 0;
+  padding: 16px 0;
+  border-top: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.button-row {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.link-button {
+  display: inline-block;
+  padding: 10px 16px;
+  color: #1d4ed8;
+  border: 1px solid #1d4ed8;
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+.link-button:focus {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+.danger-button {
+  width: auto;
+  padding: 10px 16px;
+  background-color: #b91c1c;
+}
+
+.danger-button:hover {
+  background-color: #991b1b;
+}
+
+/* 하단 안내 링크 */
+.sub-link {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 0.9375rem;
+}

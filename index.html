@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>회원가입 테스트</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/board.css">
 </head>
 <body>
   <a class="skip-link" href="#main">본문 바로가기</a>
@@ -27,6 +28,13 @@
         </div>
 
         <div class="field">
+          <label for="nickname">닉네임 (2~20자, 게시판에 표시됩니다)</label>
+          <input type="text" id="nickname" name="nickname" autocomplete="nickname"
+                 required minlength="2" maxlength="20" aria-describedby="nickname-error">
+          <p id="nickname-error" class="error" hidden></p>
+        </div>
+
+        <div class="field">
           <label for="password">비밀번호 (6자 이상)</label>
           <input type="password" id="password" name="password" autocomplete="new-password"
                  required minlength="6" aria-describedby="password-error">
@@ -44,6 +52,8 @@
       </form>
 
       <p id="result" class="result" role="status" aria-live="polite" tabindex="-1"></p>
+
+      <p class="sub-link">이미 계정이 있으신가요? <a href="login.html">로그인</a></p>
     </section>
   </main>
 

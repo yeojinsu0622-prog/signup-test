@@ -3,6 +3,7 @@
 
   var form = document.getElementById("signup-form");
   var emailInput = document.getElementById("email");
+  var nicknameInput = document.getElementById("nickname");
   var passwordInput = document.getElementById("password");
   var confirmInput = document.getElementById("password-confirm");
   var submitButton = document.getElementById("submit-button");
@@ -10,6 +11,7 @@
 
   var errorBoxes = {
     email: document.getElementById("email-error"),
+    nickname: document.getElementById("nickname-error"),
     password: document.getElementById("password-error"),
     confirm: document.getElementById("confirm-error")
   };
@@ -22,7 +24,7 @@
   }
 
   function clearErrors() {
-    [emailInput, passwordInput, confirmInput].forEach(function (input) {
+    [emailInput, nicknameInput, passwordInput, confirmInput].forEach(function (input) {
       input.removeAttribute("aria-invalid");
     });
     Object.keys(errorBoxes).forEach(function (key) {
@@ -40,6 +42,11 @@
     if (!emailInput.value || !emailInput.checkValidity()) {
       showError(emailInput, errorBoxes.email, "올바른 이메일 주소를 입력해 주세요.");
       firstInvalid = firstInvalid || emailInput;
+    }
+    var nicknameLength = nicknameInput.value.trim().length;
+    if (nicknameLength < 2 || nicknameLength > 20) {
+      showError(nicknameInput, errorBoxes.nickname, "닉네임은 2자 이상 20자 이하로 입력해 주세요.");
+      firstInvalid = firstInvalid || nicknameInput;
     }
     if (passwordInput.value.length < 6) {
       showError(passwordInput, errorBoxes.password, "비밀번호는 6자 이상 입력해 주세요.");
@@ -76,14 +83,18 @@
   }
 
   /* Supabase 회원가입 요청 (외부 라이브러리 없이 fetch 사용) */
-  function signUp(email, password) {
+  function signUp(email, password, nickname) {
     return fetch(SUPABASE_CONFIG.url + "/auth/v1/signup", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         "apikey": SUPABASE_CONFIG.anonKey
       },
-      body: JSON.stringify({ email: email, password: password })
+      body: JSON.stringify({
+        email: email,
+        password: password,
+        data: { nickname: nickname }
+      })
     }).then(function (response) {
       return response.json().then(function (data) {
         return { ok: response.ok, data: data };
@@ -104,10 +115,14 @@
     submitButton.disabled = true;
     submitButton.textContent = "가입 처리 중...";
 
-    signUp(emailInput.value.trim(), passwordInput.value)
+    signUp(emailInput.value.trim(), passwordInput.value, nicknameInput.value.trim())
       .then(function (response) {
         if (response.ok) {
-          showResult("가입 요청이 완료되었습니다. 이메일로 확인 메일이 왔는지 확인해 주세요.", true);
+          if (response.data.access_token) {
+            showResult("가입이 완료되었습니다. 아래 '로그인' 링크로 이동해 로그인해 주세요.", true);
+          } else {
+            showResult("가입 요청이 완료되었습니다. 이메일 확인이 필요한 설정입니다. 확인 메일의 링크를 눌러 주세요.", true);
+          }
           form.reset();
         } else {
           var message = response.data.msg || response.data.error_description ||
