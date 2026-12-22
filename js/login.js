@@ -3,7 +3,7 @@
 
   /* 이미 로그인되어 있으면 게시판으로 이동 */
   if (Auth.getSession()) {
-    window.location.replace("board.html");
+    window.location.replace("index.html");
     return;
   }
 
@@ -53,7 +53,7 @@
 
     Auth.login(emailInput.value.trim(), passwordInput.value)
       .then(function () {
-        window.location.replace("board.html");
+        window.location.replace("index.html");
       })
       .catch(function (error) {
         result.textContent = error.message || "서버에 연결하지 못했습니다.";

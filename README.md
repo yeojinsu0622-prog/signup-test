@@ -21,12 +21,14 @@
 
 | 파일 | 설명 |
 |---|---|
+| `index.html`, `js/board.js` | **첫 페이지.** 글 목록(누구나 읽기), 글쓰기(로그인 필요) |
+| `signup.html`, `js/signup.js` | 회원가입 |
 | `login.html`, `js/login.js` | 로그인 |
-| `board.html`, `js/board.js` | 글 목록, 글쓰기 |
 | `post.html`, `js/post.js` | 글 보기, 내 글 삭제 |
 | `js/auth.js` | 로그인 상태 관리와 데이터 요청 (공통) |
 | `css/board.css` | 게시판 스타일 |
 | `supabase_setup.sql` | 게시글 표와 보안 규칙(RLS) 만들기 |
+| `supabase_update_01_public_read.sql` | 로그인 없이 글 읽기 허용 (setup 다음에 실행) |
 
 ### 처음 한 번 설정
 
@@ -35,7 +37,7 @@
 
 ### 보안 규칙
 
-- 글 읽기와 쓰기는 로그인한 사용자만 가능합니다.
+- 글 읽기는 누구나 가능합니다. 글쓰기는 로그인한 사용자만 가능합니다.
 - 삭제는 내가 쓴 글만 가능합니다.
 
 ## 주의

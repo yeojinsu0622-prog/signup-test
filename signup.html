@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>회원가입 테스트</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/board.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <h1>회원가입 테스트</h1>
+  </header>
+
+  <main id="main" class="container">
+    <section aria-labelledby="signup-title">
+      <h2 id="signup-title">회원가입</h2>
+      <p class="notice">테스트용 페이지입니다. 실제로 사용하는 이메일과 비밀번호는 입력하지 마세요.</p>
+
+      <form id="signup-form" novalidate>
+        <div class="field">
+          <label for="email">이메일</label>
+          <input type="email" id="email" name="email" autocomplete="email"
+                 required aria-describedby="email-error">
+          <p id="email-error" class="error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="nickname">닉네임 (2~20자, 게시판에 표시됩니다)</label>
+          <input type="text" id="nickname" name="nickname" autocomplete="nickname"
+                 required minlength="2" maxlength="20" aria-describedby="nickname-error">
+          <p id="nickname-error" class="error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="password">비밀번호 (6자 이상)</label>
+          <input type="password" id="password" name="password" autocomplete="new-password"
+                 required minlength="6" aria-describedby="password-error">
+          <p id="password-error" class="error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="password-confirm">비밀번호 확인</label>
+          <input type="password" id="password-confirm" name="password-confirm" autocomplete="new-password"
+                 required aria-describedby="confirm-error">
+          <p id="confirm-error" class="error" hidden></p>
+        </div>
+
+        <button type="submit" id="submit-button">가입하기</button>
+      </form>
+
+      <p id="result" class="result" role="status" aria-live="polite" tabindex="-1"></p>
+
+      <p class="sub-link">이미 계정이 있으신가요? <a href="login.html">로그인</a> · <a href="index.html">게시판 둘러보기</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Supabase 회원가입 연습용 예제</p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/signup.js"></script>
+</body>
+</html>

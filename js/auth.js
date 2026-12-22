@@ -102,7 +102,7 @@ var Auth = (function () {
         headers: buildHeaders(session.accessToken)
       }).catch(function () {});
     }
-    window.location.replace("login.html");
+    window.location.replace("index.html");
   }
 
   /* 로그인이 안 되어 있으면 로그인 화면으로 보내기 */
@@ -147,11 +147,12 @@ var Auth = (function () {
   function api(path, options) {
     options = options || {};
     return ensureFreshSession().then(function (session) {
-      if (!session) {
+      /* 로그인 없이 읽기만 허용하는 요청은 공개용 키로 보냄 */
+      if (!session && !options.allowAnonymous) {
         goLogin();
         throw new Error("로그인이 필요합니다.");
       }
-      var headers = buildHeaders(session.accessToken);
+      var headers = buildHeaders(session ? session.accessToken : null);
       if (options.prefer) {
         headers["Prefer"] = options.prefer;
       }
@@ -162,7 +163,11 @@ var Auth = (function () {
       });
     }).then(parseResponse).then(function (response) {
       if (response.status === 401) {
-        goLogin();
+        if (options.allowAnonymous) {
+          clearSession();
+        } else {
+          goLogin();
+        }
       }
       return response;
     });
@@ -171,8 +176,18 @@ var Auth = (function () {
   /* 화면 위쪽에 닉네임과 로그아웃 버튼 연결 */
   function setupHeader() {
     var session = getSession();
+    var menuIn = document.getElementById("menu-in");
+    var menuOut = document.getElementById("menu-out");
     var nameBox = document.getElementById("user-name");
     var logoutButton = document.getElementById("logout-button");
+
+    /* 로그인 상태에 따라 메뉴를 바꿔서 보여줌 */
+    if (menuIn) {
+      menuIn.hidden = !session;
+    }
+    if (menuOut) {
+      menuOut.hidden = !!session;
+    }
     if (nameBox && session) {
       nameBox.textContent = session.nickname + "님";
     }

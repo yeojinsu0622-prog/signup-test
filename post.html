@@ -13,8 +13,14 @@
   <header class="site-header">
     <h1>커뮤니티 게시판 테스트</h1>
     <nav class="user-bar" aria-label="사용자 메뉴">
-      <span id="user-name"></span>
-      <button type="button" id="logout-button" class="small-button">로그아웃</button>
+      <span id="menu-in" hidden>
+        <span id="user-name"></span>
+        <button type="button" id="logout-button" class="small-button">로그아웃</button>
+      </span>
+      <span id="menu-out" hidden>
+        <a class="header-link" href="login.html">로그인</a>
+        <a class="header-link" href="signup.html">회원가입</a>
+      </span>
     </nav>
   </header>
 
@@ -28,7 +34,7 @@
     <p id="result" class="result" role="status" aria-live="polite" tabindex="-1"></p>
 
     <div class="button-row">
-      <a class="link-button" href="board.html">목록으로</a>
+      <a class="link-button" href="index.html">목록으로</a>
       <button type="button" id="delete-button" class="danger-button" hidden>삭제하기</button>
     </div>
   </main>

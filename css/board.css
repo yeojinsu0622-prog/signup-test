@@ -76,6 +76,32 @@
   color: #555555;
 }
 
+/* 게시판 위쪽 안내와 글쓰기 버튼 */
+.top-row {
+  margin-bottom: 16px;
+}
+
+.top-row .notice {
+  flex: 1;
+  margin: 0;
+}
+
+.top-row button {
+  width: auto;
+  padding: 10px 20px;
+  white-space: nowrap;
+}
+
+.header-link {
+  margin: 0 6px;
+  color: #ffffff;
+}
+
+.header-link:focus {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
 /* 글 보기 */
 .post-content {
   margin: 16px 0;

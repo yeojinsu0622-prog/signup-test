@@ -1,10 +1,24 @@
 (function () {
   "use strict";
 
-  if (!Auth.requireLogin()) {
-    return;
-  }
   Auth.setupHeader();
+
+  var writeButton = document.getElementById("write-button");
+  var writeSection = document.getElementById("write-section");
+
+  /* 글쓰기 버튼: 로그인 안 했으면 로그인 페이지로, 했으면 글쓰기 칸을 열고 닫음 */
+  writeButton.addEventListener("click", function () {
+    if (!Auth.getSession()) {
+      window.location.href = "login.html";
+      return;
+    }
+    var willOpen = writeSection.hidden;
+    writeSection.hidden = !willOpen;
+    writeButton.setAttribute("aria-expanded", String(willOpen));
+    if (willOpen) {
+      document.getElementById("title").focus();
+    }
+  });
 
   var form = document.getElementById("post-form");
   var titleInput = document.getElementById("title");
@@ -63,7 +77,8 @@
   }
 
   function loadPosts() {
-    Auth.api("/rest/v1/posts?select=id,title,author_name,created_at&order=created_at.desc&limit=50")
+    Auth.api("/rest/v1/posts?select=id,title,author_name,created_at&order=created_at.desc&limit=50",
+             { allowAnonymous: true })
       .then(function (response) {
         if (response.ok) {
           renderList(response.data);
@@ -112,6 +127,8 @@
       .then(function (response) {
         if (response.ok) {
           form.reset();
+          writeSection.hidden = true;
+          writeButton.setAttribute("aria-expanded", "false");
           showResult("글이 등록되었습니다.", true);
           loadPosts();
         } else {

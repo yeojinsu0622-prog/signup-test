@@ -1,9 +1,6 @@
 (function () {
   "use strict";
 
-  if (!Auth.requireLogin()) {
-    return;
-  }
   Auth.setupHeader();
 
   var titleBox = document.getElementById("post-title");
@@ -26,7 +23,7 @@
   }
 
   function loadPost() {
-    Auth.api("/rest/v1/posts?id=eq." + postId + "&select=*")
+    Auth.api("/rest/v1/posts?id=eq." + postId + "&select=*", { allowAnonymous: true })
       .then(function (response) {
         if (!response.ok || !response.data || response.data.length === 0) {
           titleBox.textContent = "글을 찾을 수 없습니다.";
@@ -39,7 +36,8 @@
         contentBox.textContent = post.content;
 
         /* 내가 쓴 글에만 삭제 버튼 표시 */
-        if (post.user_id === Auth.getSession().userId) {
+        var session = Auth.getSession();
+        if (session && post.user_id === session.userId) {
           deleteButton.hidden = false;
         }
       })
@@ -60,7 +58,7 @@
     })
       .then(function (response) {
         if (response.ok) {
-          window.location.replace("board.html");
+          window.location.replace("index.html");
         } else {
           showResult("삭제에 실패했습니다.", false);
           deleteButton.disabled = false;
