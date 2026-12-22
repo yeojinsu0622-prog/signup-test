@@ -56,6 +56,8 @@
 }
 
 .product-card {
+  display: flex;
+  flex-direction: column;
   padding: 14px;
   text-align: center;
   background-color: #ffffff;
@@ -90,8 +92,14 @@
 
 .product-link {
   display: block;
+  flex: 1;
   color: var(--text);
   text-decoration: none;
+}
+
+/* 재고 표시와 담기 버튼은 항상 카드 아래쪽에 가지런히 */
+.product-card .stock {
+  align-self: center;
 }
 
 .product-link:focus {
