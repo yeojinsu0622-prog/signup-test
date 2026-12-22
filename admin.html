@@ -6,6 +6,7 @@
   <title>관리자 - 콩콩이 쇼핑몰</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/board.css">
+  <link rel="stylesheet" href="css/shop.css">
   <link rel="stylesheet" href="css/admin.css">
 </head>
 <body>
@@ -49,67 +50,197 @@
       <p id="login-result" class="result" role="status" aria-live="polite" tabindex="-1"></p>
     </section>
 
-    <!-- 회원 관리 -->
-    <section id="panel-section" aria-labelledby="panel-title" hidden>
-      <div class="button-row top-row">
-        <h2 id="panel-title">회원 관리</h2>
-        <span class="admin-actions">
-          <button type="button" id="add-button" class="inline-submit">회원 추가</button>
-          <button type="button" id="admin-logout" class="small-button">로그아웃</button>
-        </span>
+    <!-- 관리 화면 (탭: 회원 / 상품 / 주문) -->
+    <section id="panel-section" aria-label="관리자 화면" hidden>
+
+      <div class="tab-bar">
+        <div class="tabs" role="tablist" aria-label="관리 항목">
+          <button type="button" role="tab" id="tab-members-btn" class="tab"
+                  aria-selected="true" aria-controls="tab-members"><span aria-hidden="true">👥</span> 회원 관리</button>
+          <button type="button" role="tab" id="tab-products-btn" class="tab"
+                  aria-selected="false" aria-controls="tab-products" tabindex="-1"><span aria-hidden="true">🛍️</span> 상품 관리</button>
+          <button type="button" role="tab" id="tab-orders-btn" class="tab"
+                  aria-selected="false" aria-controls="tab-orders" tabindex="-1"><span aria-hidden="true">📦</span> 주문 관리</button>
+        </div>
+        <button type="button" id="admin-logout" class="small-button">로그아웃</button>
       </div>
 
-      <p id="panel-result" class="result" role="status" aria-live="polite" tabindex="-1"></p>
+      <!-- ===== 회원 관리 ===== -->
+      <div id="tab-members" role="tabpanel" aria-labelledby="tab-members-btn">
+        <div class="button-row top-row">
+          <h2 id="panel-title">회원 관리</h2>
+          <span class="admin-actions">
+            <button type="button" id="add-button" class="inline-submit">회원 추가</button>
+          </span>
+        </div>
 
-      <!-- 회원 추가/수정 입력 칸 -->
-      <section id="form-section" class="form-box" aria-labelledby="form-title" hidden>
-        <h3 id="form-title">회원 추가</h3>
+        <p id="panel-result" class="result" role="status" aria-live="polite" tabindex="-1"></p>
 
-        <form id="member-form" novalidate>
-          <div class="field">
-            <label for="member-email">이메일</label>
-            <input type="email" id="member-email" name="member-email" autocomplete="off"
-                   required aria-describedby="member-email-error">
-            <p id="member-email-error" class="error" hidden></p>
-          </div>
+        <!-- 회원 추가/수정 입력 칸 -->
+        <section id="form-section" class="form-box" aria-labelledby="form-title" hidden>
+          <h3 id="form-title">회원 추가</h3>
 
-          <div class="field">
-            <label for="member-nickname">닉네임 (2~20자)</label>
-            <input type="text" id="member-nickname" name="member-nickname" autocomplete="off"
-                   required maxlength="20" aria-describedby="member-nickname-error">
-            <p id="member-nickname-error" class="error" hidden></p>
-          </div>
+          <form id="member-form" novalidate>
+            <div class="field">
+              <label for="member-email">이메일</label>
+              <input type="email" id="member-email" name="member-email" autocomplete="off"
+                     required aria-describedby="member-email-error">
+              <p id="member-email-error" class="error" hidden></p>
+            </div>
 
-          <div class="field">
-            <label for="member-password" id="member-password-label">비밀번호 (6자 이상)</label>
-            <input type="password" id="member-password" name="member-password" autocomplete="new-password"
-                   aria-describedby="member-password-error">
-            <p id="member-password-error" class="error" hidden></p>
-          </div>
+            <div class="field">
+              <label for="member-nickname">닉네임 (2~20자)</label>
+              <input type="text" id="member-nickname" name="member-nickname" autocomplete="off"
+                     required maxlength="20" aria-describedby="member-nickname-error">
+              <p id="member-nickname-error" class="error" hidden></p>
+            </div>
 
-          <div class="button-row">
-            <button type="button" id="cancel-button" class="link-button">취소</button>
-            <button type="submit" id="save-button" class="inline-submit">저장하기</button>
-          </div>
-        </form>
-      </section>
+            <div class="field">
+              <label for="member-password" id="member-password-label">비밀번호 (6자 이상)</label>
+              <input type="password" id="member-password" name="member-password" autocomplete="new-password"
+                     aria-describedby="member-password-error">
+              <p id="member-password-error" class="error" hidden></p>
+            </div>
 
-      <p id="member-summary" class="notice"></p>
+            <div class="button-row">
+              <button type="button" id="cancel-button" class="link-button">취소</button>
+              <button type="submit" id="save-button" class="inline-submit">저장하기</button>
+            </div>
+          </form>
+        </section>
 
-      <div class="table-wrap">
-        <table class="board-table member-table" aria-labelledby="panel-title">
-          <caption class="sr-only">회원 목록: 이메일, 닉네임, 가입일, 마지막 로그인, 관리</caption>
-          <thead>
-            <tr>
-              <th scope="col" class="col-email">이메일</th>
-              <th scope="col">닉네임</th>
-              <th scope="col" class="col-date">가입일</th>
-              <th scope="col" class="col-date">마지막 로그인</th>
-              <th scope="col" class="col-manage">관리</th>
-            </tr>
-          </thead>
-          <tbody id="member-rows"></tbody>
-        </table>
+        <p id="member-summary" class="notice"></p>
+
+        <div class="table-wrap">
+          <table class="board-table member-table" aria-labelledby="panel-title">
+            <caption class="sr-only">회원 목록: 이메일, 닉네임, 가입일, 마지막 로그인, 관리</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="col-email">이메일</th>
+                <th scope="col">닉네임</th>
+                <th scope="col" class="col-date">가입일</th>
+                <th scope="col" class="col-date">마지막 로그인</th>
+                <th scope="col" class="col-manage">관리</th>
+              </tr>
+            </thead>
+            <tbody id="member-rows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ===== 상품 관리 ===== -->
+      <div id="tab-products" role="tabpanel" aria-labelledby="tab-products-btn" hidden>
+        <div class="button-row top-row">
+          <h2 id="product-panel-title">상품 관리</h2>
+          <span class="admin-actions">
+            <button type="button" id="product-add-button" class="inline-submit">상품 추가</button>
+          </span>
+        </div>
+
+        <p id="product-result" class="result" role="status" aria-live="polite" tabindex="-1"></p>
+
+        <!-- 상품 추가/수정 입력 칸 -->
+        <section id="product-form-section" class="form-box" aria-labelledby="product-form-title" hidden>
+          <h3 id="product-form-title">상품 추가</h3>
+
+          <form id="product-form" novalidate>
+            <div class="field">
+              <label for="product-name-input">상품 이름 (60자 이내)</label>
+              <input type="text" id="product-name-input" maxlength="60" autocomplete="off"
+                     required aria-describedby="product-name-error">
+              <p id="product-name-error" class="error" hidden></p>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="product-price-input">가격 (원)</label>
+                <input type="number" id="product-price-input" min="0" max="100000000" step="1"
+                       inputmode="numeric" required aria-describedby="product-price-error">
+                <p id="product-price-error" class="error" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="product-stock-input">재고 (개)</label>
+                <input type="number" id="product-stock-input" min="0" max="100000" step="1"
+                       inputmode="numeric" required aria-describedby="product-stock-error">
+                <p id="product-stock-error" class="error" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="product-emoji-input">대표 이모지</label>
+                <input type="text" id="product-emoji-input" autocomplete="off"
+                       required aria-describedby="product-emoji-error">
+                <p id="product-emoji-error" class="error" hidden></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="product-image-input">이미지 주소 (선택, https:// 로 시작)</label>
+              <input type="url" id="product-image-input" maxlength="500" autocomplete="off"
+                     placeholder="https://" aria-describedby="product-image-error">
+              <p id="product-image-error" class="error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="product-desc-input">상품 설명 (1000자 이내)</label>
+              <textarea id="product-desc-input" rows="4" maxlength="1000"
+                        aria-describedby="product-desc-error"></textarea>
+              <p id="product-desc-error" class="error" hidden></p>
+            </div>
+
+            <div class="field check-field">
+              <input type="checkbox" id="product-active-input" checked>
+              <label for="product-active-input">판매 중 (끄면 쇼핑몰에 보이지 않아요)</label>
+            </div>
+
+            <div class="button-row">
+              <button type="button" id="product-cancel-button" class="link-button">취소</button>
+              <button type="submit" id="product-save-button" class="inline-submit">저장하기</button>
+            </div>
+          </form>
+        </section>
+
+        <p id="product-summary" class="notice"></p>
+
+        <div class="table-wrap">
+          <table class="board-table product-table" aria-labelledby="product-panel-title">
+            <caption class="sr-only">상품 목록: 상품, 가격, 재고, 상태, 관리</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="col-item">상품</th>
+                <th scope="col" class="col-price">가격</th>
+                <th scope="col" class="col-stock">재고</th>
+                <th scope="col" class="col-state">상태</th>
+                <th scope="col" class="col-manage">관리</th>
+              </tr>
+            </thead>
+            <tbody id="product-rows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ===== 주문 관리 ===== -->
+      <div id="tab-orders" role="tabpanel" aria-labelledby="tab-orders-btn" hidden>
+        <div class="button-row top-row">
+          <h2 id="order-panel-title">주문 관리</h2>
+          <span class="admin-actions">
+            <label for="order-filter" class="filter-label">상태</label>
+            <select id="order-filter">
+              <option value="">전체</option>
+              <option value="paid">결제완료</option>
+              <option value="preparing">배송준비</option>
+              <option value="shipping">배송중</option>
+              <option value="delivered">배송완료</option>
+              <option value="cancelled">주문취소</option>
+            </select>
+            <button type="button" id="order-refresh-button" class="small-button">새로고침</button>
+          </span>
+        </div>
+
+        <p id="order-result" class="result" role="status" aria-live="polite" tabindex="-1"></p>
+        <p id="order-summary" class="notice"></p>
+
+        <ul id="order-admin-list" class="order-list" aria-labelledby="order-panel-title"></ul>
       </div>
     </section>
   </main>
@@ -122,5 +253,6 @@
   <script src="js/auth.js"></script>
   <script src="js/site.js"></script>
   <script src="js/admin.js"></script>
+  <script src="js/admin-shop.js"></script>
 </body>
 </html>

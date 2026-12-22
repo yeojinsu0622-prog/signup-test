@@ -109,8 +109,192 @@
   border-radius: 999px;
 }
 
+/* ---------- 탭 ---------- */
+.tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 3px dotted var(--pink-line);
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tab {
+  width: auto;
+  padding: 8px 20px;
+  color: var(--primary-dark);
+  background-color: #ffffff;
+  border: 2px solid var(--pink-line);
+  box-shadow: none;
+}
+
+.tab:hover {
+  background-color: var(--pink-soft);
+}
+
+.tab[aria-selected="true"] {
+  color: #ffffff;
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.tab:active {
+  transform: none;
+  box-shadow: none;
+}
+
+/* ---------- 입력 칸 여러 개를 한 줄에 ---------- */
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.field-row .field input {
+  width: 100%;
+}
+
+.check-field {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.check-field input {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--primary);
+}
+
+.check-field label {
+  margin: 0;
+}
+
+/* ---------- 상품 표 ---------- */
+.product-table .col-item {
+  min-width: 200px;
+  text-align: left;
+}
+
+.product-table .col-price {
+  width: 110px;
+  white-space: nowrap;
+}
+
+.product-table .col-stock {
+  width: 90px;
+  white-space: nowrap;
+}
+
+.product-table .col-stock.zero {
+  color: var(--danger);
+  font-weight: bold;
+}
+
+.product-table .col-state {
+  width: 100px;
+}
+
+.product-table .col-manage {
+  width: 200px;
+}
+
+.product-table .product-visual.small {
+  --tile: #ffe3ec;
+}
+
+.state-badge {
+  display: inline-block;
+  padding: 2px 12px;
+  font-size: 0.8125rem;
+  font-weight: bold;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.state-badge.on {
+  color: #1b6b43;
+  background-color: #d8f5e3;
+}
+
+.state-badge.off {
+  color: #ffffff;
+  background-color: #7d6b73;
+}
+
+.mini-button.toggle {
+  color: #4c2fa3;
+  background-color: #ffffff;
+  border: 2px solid #5f3dc4;
+}
+
+.mini-button.toggle:hover {
+  background-color: #e5dbff;
+}
+
+/* ---------- 주문 관리 ---------- */
+.filter-label {
+  font-weight: bold;
+}
+
+.admin-actions select,
+.order-actions select {
+  padding: 6px 12px;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  color: var(--text);
+  background-color: #fffdfb;
+  border: 2px solid #c9a5b3;
+  border-radius: 12px;
+}
+
+.admin-actions select:focus,
+.order-actions select:focus {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.order-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px dashed var(--pink-line);
+}
+
 /* 좁은 화면(휴대폰) */
 @media (max-width: 520px) {
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+
+  .tab {
+    padding: 6px 12px;
+    font-size: 0.875rem;
+  }
+
+  .product-table .col-item {
+    min-width: 120px;
+  }
+
+  .product-table .product-visual.small {
+    display: none;
+  }
+
+  .product-table .col-manage {
+    width: 74px;
+  }
+
   .member-table .col-email {
     width: auto;
     font-size: 0.75rem;
