@@ -22,6 +22,32 @@
     return;
   }
 
+  /* 읽은수 올리기: 같은 브라우저에서 같은 글은 한 번만 올림 */
+  function countView(post) {
+    var seenKey = "viewed_post_" + post.id;
+    if (sessionStorage.getItem(seenKey)) {
+      return Promise.resolve(post.view_count);
+    }
+    return Auth.api("/rest/v1/rpc/increment_view_count", {
+      method: "POST",
+      allowAnonymous: true,
+      body: { p_id: post.id }
+    }).then(function (response) {
+      if (response.ok && typeof response.data === "number") {
+        sessionStorage.setItem(seenKey, "1");
+        return response.data;
+      }
+      return post.view_count;
+    }).catch(function () {
+      return post.view_count;
+    });
+  }
+
+  function showMeta(post, viewCount) {
+    metaBox.textContent = post.author_name + " · " +
+      new Date(post.created_at).toLocaleString("ko-KR") + " · 읽은수 " + viewCount;
+  }
+
   function loadPost() {
     Auth.api("/rest/v1/posts?id=eq." + postId + "&select=*", { allowAnonymous: true })
       .then(function (response) {
@@ -32,8 +58,11 @@
         var post = response.data[0];
         document.title = post.title + " - 커뮤니티 게시판 테스트";
         titleBox.textContent = post.title;
-        metaBox.textContent = post.author_name + " · " + new Date(post.created_at).toLocaleString("ko-KR");
+        showMeta(post, post.view_count);
         contentBox.textContent = post.content;
+        countView(post).then(function (viewCount) {
+          showMeta(post, viewCount);
+        });
 
         /* 내가 쓴 글에만 삭제 버튼 표시 */
         var session = Auth.getSession();

@@ -57,7 +57,12 @@ var Auth = (function () {
           data = text;
         }
       }
-      return { ok: response.ok, status: response.status, data: data };
+      return {
+        ok: response.ok,
+        status: response.status,
+        data: data,
+        range: response.headers.get("Content-Range")
+      };
     });
   }
 

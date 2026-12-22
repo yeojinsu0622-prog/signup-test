@@ -21,7 +21,8 @@
 
 | 파일 | 설명 |
 |---|---|
-| `index.html`, `js/board.js` | **첫 페이지.** 글 목록(누구나 읽기), 글쓰기(로그인 필요) |
+| `index.html`, `js/board.js` | **첫 페이지.** 글 목록 표(글쓴날짜, 제목, 글쓴이, 읽은수), 10개씩 페이지 이동 |
+| `write.html`, `js/write.js` | 글쓰기 (로그인 필요, 안 했으면 로그인 페이지로 이동) |
 | `signup.html`, `js/signup.js` | 회원가입 |
 | `login.html`, `js/login.js` | 로그인 |
 | `post.html`, `js/post.js` | 글 보기, 내 글 삭제 |
@@ -29,6 +30,7 @@
 | `css/board.css` | 게시판 스타일 |
 | `supabase_setup.sql` | 게시글 표와 보안 규칙(RLS) 만들기 |
 | `supabase_update_01_public_read.sql` | 로그인 없이 글 읽기 허용 (setup 다음에 실행) |
+| `supabase_update_02_board_table.sql` | 읽은수 기능 추가, 예시 글 30개 넣기 (update_01 다음에 실행) |
 
 ### 처음 한 번 설정
 
