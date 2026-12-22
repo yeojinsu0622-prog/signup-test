@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- 콩콩 게시판 로고: 새싹을 머리에 얹은 말풍선 친구 -->
+  <!-- 새싹 -->
+  <path d="M32 13 C32 9 31 7 30 5" fill="none" stroke="#2f9e44" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M30 8 C24 3 17 6 18 12 C24 13 29 12 30 8 Z" fill="#69db7c" stroke="#2f9e44" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M31 8 C36 2 44 4 43 10 C37 12 32 11 31 8 Z" fill="#8ce99a" stroke="#2f9e44" stroke-width="1.5" stroke-linejoin="round"/>
+  <!-- 말풍선 몸통 -->
+  <path d="M32 13 C47 13 58 22 58 34 C58 46 47 54 32 54 C28 54 25 53.5 22 52.5 L11 58 L14 48 C9 44 6 39.5 6 34 C6 22 17 13 32 13 Z"
+        fill="#ffc9d8" stroke="#e8517f" stroke-width="3" stroke-linejoin="round"/>
+  <!-- 볼터치 -->
+  <ellipse cx="17.5" cy="38" rx="4.5" ry="3" fill="#ff8fab" opacity="0.7"/>
+  <ellipse cx="46.5" cy="38" rx="4.5" ry="3" fill="#ff8fab" opacity="0.7"/>
+  <!-- 눈 -->
+  <circle cx="25" cy="32" r="3.2" fill="#4a3540"/>
+  <circle cx="39" cy="32" r="3.2" fill="#4a3540"/>
+  <circle cx="26.1" cy="30.9" r="1" fill="#ffffff"/>
+  <circle cx="40.1" cy="30.9" r="1" fill="#ffffff"/>
+  <!-- 웃는 입 -->
+  <path d="M27 39 C29 43 35 43 37 39" fill="none" stroke="#4a3540" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

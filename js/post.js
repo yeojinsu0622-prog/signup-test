@@ -56,7 +56,7 @@
           return;
         }
         var post = response.data[0];
-        document.title = post.title + " - 커뮤니티 게시판 테스트";
+        document.title = post.title + " - 콩콩 게시판";
         titleBox.textContent = post.title;
         showMeta(post, post.view_count);
         contentBox.textContent = post.content;

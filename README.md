@@ -27,7 +27,8 @@
 | `login.html`, `js/login.js` | 로그인 |
 | `post.html`, `js/post.js` | 글 보기, 내 글 삭제 |
 | `js/auth.js` | 로그인 상태 관리와 데이터 요청 (공통) |
-| `css/board.css` | 게시판 스타일 |
+| `css/style.css`, `css/board.css` | 공통 스타일(색상 변수 포함), 게시판 스타일 (귀여운 파스텔 디자인) |
+| `images/logo.svg` | 상단 로고. 누르면 첫 페이지(게시판 목록)로 이동 |
 | `supabase_setup.sql` | 게시글 표와 보안 규칙(RLS) 만들기 |
 | `supabase_update_01_public_read.sql` | 로그인 없이 글 읽기 허용 (setup 다음에 실행) |
 | `supabase_update_02_board_table.sql` | 읽은수 기능 추가, 예시 글 30개 넣기 (update_01 다음에 실행) |
