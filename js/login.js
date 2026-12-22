@@ -53,7 +53,19 @@
 
     Auth.login(emailInput.value.trim(), passwordInput.value)
       .then(function () {
-        window.location.replace("index.html");
+        /* 관리자 계정이면 회원 관리 화면으로, 일반 회원이면 게시판으로 이동 */
+        return Auth.api("/rest/v1/rpc/is_admin", {
+          method: "POST",
+          body: {},
+          allowAnonymous: true
+        }).then(function (response) {
+          return response.ok && response.data === true;
+        }).catch(function () {
+          return false;
+        });
+      })
+      .then(function (isAdmin) {
+        window.location.replace(isAdmin ? "admin.html" : "index.html");
       })
       .catch(function (error) {
         result.textContent = error.message || "서버에 연결하지 못했습니다.";

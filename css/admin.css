@@ -1,0 +1,131 @@
+/*
+ * 관리자(백오피스) 전용 스타일
+ * 색상 변수(--primary 등)는 style.css 에 정의되어 있습니다.
+ */
+
+/* 관리자 화면은 표가 넓어서 본문 폭을 키움 */
+.container.admin {
+  max-width: 960px;
+}
+
+/* 로그인 칸은 좁게 가운데 */
+.container.admin .narrow {
+  max-width: 380px;
+  margin: 0 auto;
+}
+
+/* 제목과 버튼 한 줄 */
+.container.admin .top-row h2 {
+  margin: 0;
+}
+
+.admin-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.admin-actions .inline-submit {
+  padding: 8px 20px;
+}
+
+/* 회원 추가/수정 입력 상자 */
+.form-box {
+  margin-bottom: 20px;
+  padding: 18px;
+  background-color: #fffdfb;
+  border: 2px dashed var(--pink-line);
+  border-radius: 16px;
+}
+
+.form-box h3 {
+  margin-top: 0;
+}
+
+/* 회원 표 */
+.member-table .col-email {
+  width: 240px;
+  text-align: left;
+  word-break: break-all;
+}
+
+.member-table .col-date {
+  width: 110px;
+}
+
+.member-table .col-manage {
+  width: 150px;
+  white-space: nowrap;
+}
+
+/* 표 안의 작은 버튼 */
+.mini-button {
+  width: auto;
+  padding: 4px 14px;
+  margin: 0 2px;
+  font-size: 0.8125rem;
+  box-shadow: none;
+}
+
+.mini-button.edit {
+  color: var(--primary-dark);
+  background-color: #ffffff;
+  border: 2px solid var(--primary);
+}
+
+.mini-button.edit:hover {
+  background-color: var(--pink-soft);
+}
+
+.mini-button.delete {
+  background-color: var(--danger);
+}
+
+.mini-button.delete:hover {
+  background-color: #a52121;
+}
+
+.mini-button:active {
+  transform: none;
+  box-shadow: none;
+}
+
+/* 비활성(관리자 계정은 삭제 불가) */
+.mini-button.delete:disabled {
+  color: #ffffff;
+  background-color: #7d6b73;
+  box-shadow: none;
+}
+
+/* "관리자" 표시 */
+.badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 10px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: #ffffff;
+  background-color: #5f3dc4;
+  border-radius: 999px;
+}
+
+/* 좁은 화면(휴대폰) */
+@media (max-width: 520px) {
+  .member-table .col-email {
+    width: auto;
+    font-size: 0.75rem;
+  }
+
+  .member-table .col-date {
+    width: 70px;
+  }
+
+  .mini-button {
+    display: block;
+    margin: 2px auto;
+  }
+
+  .admin-actions {
+    flex-wrap: wrap;
+  }
+}

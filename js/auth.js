@@ -204,6 +204,7 @@ var Auth = (function () {
   return {
     login: login,
     logout: logout,
+    clearSession: clearSession,
     getSession: getSession,
     requireLogin: requireLogin,
     api: api,

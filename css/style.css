@@ -68,9 +68,46 @@ a {
   box-shadow: 0 6px 0 var(--pink-line);
 }
 
+.site-header {
+  position: relative;
+}
+
 .site-header h1 {
   margin: 0;
   font-size: 1.75rem;
+}
+
+/* 우측 상단 Admin 버튼 */
+.admin-link {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  padding: 4px 14px;
+  font-size: 0.8125rem;
+  font-weight: bold;
+  color: #ffffff;
+  background-color: var(--text);
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.admin-link:hover {
+  background-color: #2e1f27;
+}
+
+.admin-link:focus {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* 좁은 화면에서는 로고와 겹치지 않게 위쪽 줄에 배치 */
+@media (max-width: 520px) {
+  .admin-link {
+    position: static;
+    display: block;
+    width: max-content;
+    margin: 0 0 8px auto;
+  }
 }
 
 /* 로고 */
