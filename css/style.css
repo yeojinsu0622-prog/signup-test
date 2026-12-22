@@ -27,6 +27,11 @@
   box-sizing: border-box;
 }
 
+/* hidden 속성이 붙은 요소는 다른 스타일보다 우선해서 항상 숨김 */
+[hidden] {
+  display: none !important;
+}
+
 body {
   margin: 0;
   font-family: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", sans-serif;
@@ -269,4 +274,121 @@ button:disabled {
 
 .result.failure {
   color: var(--danger);
+}
+
+/* ---------- 더 귀엽게: 머리글 장식 ---------- */
+.site-header::before,
+.site-header::after {
+  position: absolute;
+  font-size: 1.5rem;
+  pointer-events: none;
+  animation: twinkle 3.2s ease-in-out infinite;
+}
+
+.site-header::before {
+  content: "✨";
+  content: "✨" / "";
+  top: 16px;
+  left: 6%;
+}
+
+.site-header::after {
+  content: "🌸";
+  content: "🌸" / "";
+  bottom: 14px;
+  right: 7%;
+  animation-delay: 1.4s;
+}
+
+@keyframes twinkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  50% { transform: scale(1.25) rotate(12deg); opacity: 0.75; }
+}
+
+/* ---------- 상단 주요 메뉴 ---------- */
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.main-nav a {
+  display: inline-block;
+  padding: 6px 16px;
+  font-weight: bold;
+  color: var(--primary-dark);
+  background-color: #ffffff;
+  border: 2px solid var(--pink-line);
+  border-radius: 999px;
+  text-decoration: none;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.main-nav a:hover {
+  background-color: var(--pink-soft);
+  transform: translateY(-3px) rotate(-2deg);
+}
+
+.main-nav a:focus {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.main-nav a[aria-current="page"] {
+  color: #ffffff;
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.cart-count {
+  display: inline-block;
+  min-width: 22px;
+  margin-left: 6px;
+  padding: 0 7px;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: #ffffff;
+  background-color: #5f3dc4;
+  border-radius: 999px;
+  text-align: center;
+}
+
+/* ---------- 통통 튀는 버튼 ---------- */
+button:not(:disabled):hover,
+.primary-link:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+button:not(:disabled):active,
+.primary-link:active {
+  transform: translateY(3px);
+}
+
+/* 움직임을 줄이고 싶은 사용자 설정을 존중 */
+@media (prefers-reduced-motion: reduce) {
+  .site-header::before,
+  .site-header::after {
+    animation: none;
+  }
+
+  .main-nav a:hover,
+  button:not(:disabled):hover,
+  .primary-link:hover {
+    transform: none;
+  }
+}
+
+/* 좁은 화면에서는 장식을 숨겨 메뉴와 겹치지 않게 함 */
+@media (max-width: 520px) {
+  .site-header::before,
+  .site-header::after {
+    display: none;
+  }
+
+  .main-nav a {
+    padding: 5px 12px;
+    font-size: 0.875rem;
+  }
 }

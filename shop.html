@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>쇼핑몰 - 콩콩이 쇼핑몰</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/board.css">
+  <link rel="stylesheet" href="css/shop.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <a class="admin-link" href="admin.html">Admin</a>
+    <h1 class="logo"><a href="index.html" title="첫 페이지로 이동"><img src="images/logo.svg" alt="" width="48" height="48"><span>콩콩이 쇼핑몰</span></a></h1>
+    <nav class="main-nav" aria-label="주요 메뉴">
+      <a href="shop.html"><span aria-hidden="true">🛍️</span> 쇼핑몰</a>
+      <a href="index.html"><span aria-hidden="true">📝</span> 게시판</a>
+      <a href="cart.html"><span aria-hidden="true">🛒</span> 장바구니<span id="cart-count" class="cart-count" hidden>0</span></a>
+      <a href="orders.html"><span aria-hidden="true">📦</span> 주문내역</a>
+    </nav>
+    <nav class="user-bar" aria-label="사용자 메뉴">
+      <span id="menu-in" hidden>
+        <span id="user-name"></span>
+        <button type="button" id="logout-button" class="small-button">로그아웃</button>
+      </span>
+      <span id="menu-out" hidden>
+        <a class="header-link" href="login.html">로그인</a>
+        <a class="header-link" href="signup.html">회원가입</a>
+      </span>
+    </nav>
+  </header>
+
+  <main id="main" class="container shop">
+    <h2 id="shop-title">오늘의 콩콩이 상품</h2>
+    <p class="notice">장바구니는 로그인하면 사용할 수 있어요. 결제는 연습용 모의 결제라서 실제로 돈이 나가지 않아요.</p>
+
+    <p id="result" class="result" role="status" aria-live="polite" tabindex="-1"></p>
+
+    <ul id="product-grid" class="product-grid" aria-labelledby="shop-title"></ul>
+    <p id="empty-notice" class="notice" hidden>아직 준비된 상품이 없어요.</p>
+
+    <nav id="pagination" class="pagination" aria-label="페이지 이동"></nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>콩콩이 쇼핑몰 · Supabase 연습용 예제</p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>

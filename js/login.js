@@ -1,9 +1,18 @@
 (function () {
   "use strict";
 
-  /* 이미 로그인되어 있으면 게시판으로 이동 */
+  /*
+   * 로그인 후 돌아갈 곳: 주소의 ?next=product.html?id=3 같은 값.
+   * 같은 사이트 안의 .html 페이지만 허용합니다. (다른 사이트로 보내는 것을 막기 위해)
+   */
+  function getNextPage() {
+    var next = new URLSearchParams(window.location.search).get("next") || "";
+    return /^[a-z0-9_-]+\.html(\?[a-zA-Z0-9=&_-]*)?$/.test(next) ? next : "index.html";
+  }
+
+  /* 이미 로그인되어 있으면 원래 가려던 페이지로 이동 */
   if (Auth.getSession()) {
-    window.location.replace("index.html");
+    window.location.replace(getNextPage());
     return;
   }
 
@@ -65,7 +74,7 @@
         });
       })
       .then(function (isAdmin) {
-        window.location.replace(isAdmin ? "admin.html" : "index.html");
+        window.location.replace(isAdmin ? "admin.html" : getNextPage());
       })
       .catch(function (error) {
         result.textContent = error.message || "서버에 연결하지 못했습니다.";

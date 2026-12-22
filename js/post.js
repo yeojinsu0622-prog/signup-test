@@ -56,7 +56,7 @@
           return;
         }
         var post = response.data[0];
-        document.title = post.title + " - 콩콩 게시판";
+        document.title = post.title + " - 콩콩이 쇼핑몰";
         titleBox.textContent = post.title;
         showMeta(post, post.view_count);
         contentBox.textContent = post.content;

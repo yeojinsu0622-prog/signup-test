@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>상품 보기 - 콩콩이 쇼핑몰</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/board.css">
+  <link rel="stylesheet" href="css/shop.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <a class="admin-link" href="admin.html">Admin</a>
+    <h1 class="logo"><a href="index.html" title="첫 페이지로 이동"><img src="images/logo.svg" alt="" width="48" height="48"><span>콩콩이 쇼핑몰</span></a></h1>
+    <nav class="main-nav" aria-label="주요 메뉴">
+      <a href="shop.html"><span aria-hidden="true">🛍️</span> 쇼핑몰</a>
+      <a href="index.html"><span aria-hidden="true">📝</span> 게시판</a>
+      <a href="cart.html"><span aria-hidden="true">🛒</span> 장바구니<span id="cart-count" class="cart-count" hidden>0</span></a>
+      <a href="orders.html"><span aria-hidden="true">📦</span> 주문내역</a>
+    </nav>
+    <nav class="user-bar" aria-label="사용자 메뉴">
+      <span id="menu-in" hidden>
+        <span id="user-name"></span>
+        <button type="button" id="logout-button" class="small-button">로그아웃</button>
+      </span>
+      <span id="menu-out" hidden>
+        <a class="header-link" href="login.html">로그인</a>
+        <a class="header-link" href="signup.html">회원가입</a>
+      </span>
+    </nav>
+  </header>
+
+  <main id="main" class="container shop">
+    <article class="product-detail" aria-labelledby="product-name">
+      <div id="detail-visual" class="detail-visual"></div>
+
+      <div class="detail-info">
+        <h2 id="product-name">불러오는 중...</h2>
+        <p id="product-price" class="price big"></p>
+        <p id="product-stock" class="stock"></p>
+        <p id="product-description" class="description"></p>
+
+        <form id="buy-form" novalidate hidden>
+          <div class="field qty-field">
+            <label for="quantity">수량</label>
+            <input type="number" id="quantity" name="quantity" min="1" max="99" value="1" inputmode="numeric">
+          </div>
+          <div class="button-row">
+            <button type="button" id="cart-button" class="inline-submit">장바구니 담기</button>
+            <button type="button" id="buy-button" class="inline-submit buy">바로 구매</button>
+          </div>
+        </form>
+      </div>
+    </article>
+
+    <p id="result" class="result" role="status" aria-live="polite" tabindex="-1"></p>
+
+    <div class="button-row">
+      <a class="link-button" href="shop.html">쇼핑몰로 돌아가기</a>
+      <a class="link-button" href="cart.html">장바구니 보기</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>콩콩이 쇼핑몰 · Supabase 연습용 예제</p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/product.js"></script>
+</body>
+</html>
